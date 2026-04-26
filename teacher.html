@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="uk" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Е-Журнал | Кабінет Вчителя</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div id="app">
+    <section id="teacher-dashboard">
+
+        <!-- ВЕРХНЯ ПАНЕЛЬ -->
+        <header class="navbar">
+            <div class="logo">E-Журнал</div>
+
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" data-tab="journal">📊 Журнал Оцінок</a>
+                <a href="#" class="nav-item" data-tab="homework">📝 Домашні Завдання</a>
+                <a href="#" class="nav-item" data-tab="schedule">🗓️ Мій Розклад</a>
+                <a href="#" class="nav-item" data-tab="analytics">📈 Аналітика</a>
+            </nav>
+
+            <div class="user-controls">
+                <span id="teacher-info">👩‍🏫 Анна Панасюк</span>
+                <button id="theme-toggle-navbar" class="theme-toggle-btn">🌙</button>
+                <button class="action-btn logout-btn" onclick="goToLogin()">Вийти</button>
+            </div>
+        </header>
+
+        <!-- ОСНОВНИЙ КОНТЕНТ -->
+        <main class="main-content">
+            <div class="container">
+
+                <h1 class="page-title" id="class-title">Керування Класом (9-й клас)</h1>
+
+                <!-- ВКЛАДКА: ЖУРНАЛ ОЦІНОК -->
+                <div id="journal" class="tab-content active">
+                    <div class="controls-row card-header">
+                        <label>Клас:
+                            <select id="class-select">
+                                <option value="9">9</option>
+                                <option value="10">10</option>
+                                <option value="11">11</option>
+                            </select>
+                        </label>
+                        <label>Предмет:
+                            <select id="subject-select">
+                                <option value="Інформатика">Інформатика</option>
+                                <option value="Математика">Математика</option>
+                                <option value="Фізика">Фізика</option>
+                                <option value="Українська мова">Українська мова</option>
+                                <option value="Англійська мова">Англійська мова</option>
+                                <option value="Історія">Історія</option>
+                                <option value="Біологія">Біологія</option>
+                            </select>
+                        </label>
+                        <label>Місяць:
+                            <select id="month-select">
+                                <option value="">Травень 2026 (поточний)</option>
+                                <option value="09-2025">Вересень 2025</option>
+                                <option value="10-2025">Жовтень 2025</option>
+                                <option value="11-2025">Листопад 2025</option>
+                                <option value="12-2025">Грудень 2025</option>
+                                <option value="01-2026">Січень 2026</option>
+                                <option value="02-2026">Лютий 2026</option>
+                                <option value="03-2026">Березень 2026</option>
+                                <option value="04-2026">Квітень 2026</option>
+                            </select>
+                        </label>
+                        <label>Дата уроку:
+                            <input type="date" id="lesson-date" value="2026-05-01">
+                        </label>
+
+                        <div class="control-buttons">
+                            <button class="action-btn small-btn primary-alt" id="add-column-btn">Додати колонку</button>
+                            <button class="action-btn small-btn danger-alt" id="remove-column-btn">Видалити колонку</button>
+                            <button class="action-btn small-btn" id="save-grades-btn">Зберегти журнал</button>
+                        </div>
+                    </div>
+
+                    <div class="journal-table-section card">
+                        <div style="overflow-x: auto;">
+                            <table class="journal-table">
+                                <thead><tr></tr></thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ВКЛАДКА: ДОМАШНІ ЗАВДАННЯ -->
+                <div id="homework" class="tab-content">
+                    <h2 class="section-title">📝 Керування Домашніми Завданнями</h2>
+
+                    <div class="class-selector-hw card">
+                        <span>Оберіть клас:</span>
+                        <div class="hw-class-btns">
+                            <button class="filter-btn active" onclick="switchHWClass('9', this)">9 клас</button>
+                            <button class="filter-btn" onclick="switchHWClass('10', this)">10 клас</button>
+                            <button class="filter-btn" onclick="switchHWClass('11', this)">11 клас</button>
+                        </div>
+                    </div>
+
+                    <div class="homework-grid">
+                        <div class="card homework-form">
+                            <h3 class="card-subtitle">Нове завдання для <span id="target-class-display">9</span>-го класу</h3>
+                            <div class="form-group">
+                                <label for="hw-date">Термін здачі:</label>
+                                <input type="date" id="hw-date">
+                            </div>
+                            <div class="form-group">
+                                <label for="hw-text">Опис завдання:</label>
+                                <textarea id="hw-text" rows="4" placeholder="Напишіть текст завдання..."></textarea>
+                            </div>
+                            <button class="action-btn primary-alt" onclick="addRealHomework()">Опублікувати</button>
+                        </div>
+
+                        <div class="card homework-list">
+                            <h3 class="card-subtitle">Список завдань (<span id="list-class-display">9</span> клас)</h3>
+                            <div id="hw-container"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ВКЛАДКА: РОЗКЛАД -->
+                <div id="schedule" class="tab-content">
+                    <h2 class="section-title">🗓️ Мій навчальний розклад</h2>
+                    <div class="schedule-container">
+                        <div class="day-column card">
+                            <h3 class="day-name">Понеділок</h3>
+                            <div class="lesson-item"><span class="time">08:30 - 09:15</span><span class="subject">Інформатика</span><span class="class-label">9 клас</span><span class="room">каб. 204</span></div>
+                            <div class="lesson-item"><span class="time">09:25 - 10:10</span><span class="subject">Математика</span><span class="class-label">10 клас</span><span class="room">каб. 301</span></div>
+                            <div class="lesson-item"><span class="time">10:20 - 11:05</span><span class="subject">Фізика</span><span class="class-label">11 клас</span><span class="room">каб. 405</span></div>
+                        </div>
+                        <div class="day-column card">
+                            <h3 class="day-name">Вівторок</h3>
+                            <div class="lesson-item"><span class="time">08:30 - 09:15</span><span class="subject">Українська мова</span><span class="class-label">9 клас</span><span class="room">каб. 210</span></div>
+                            <div class="lesson-item"><span class="time">09:25 - 10:10</span><span class="subject">Англійська мова</span><span class="class-label">11 клас</span><span class="room">каб. 102</span></div>
+                            <div class="lesson-item"><span class="time">11:15 - 12:00</span><span class="subject">Біологія</span><span class="class-label">10 клас</span><span class="room">каб. 308</span></div>
+                        </div>
+                        <div class="day-column card">
+                            <h3 class="day-name">Середа</h3>
+                            <div class="lesson-item"><span class="time">09:25 - 10:10</span><span class="subject">Історія</span><span class="class-label">10 клас</span><span class="room">каб. 205</span></div>
+                            <div class="lesson-item"><span class="time">10:20 - 11:05</span><span class="subject">Інформатика</span><span class="class-label">11 клас</span><span class="room">каб. 204</span></div>
+                            <div class="lesson-item"><span class="time">11:15 - 12:00</span><span class="subject">Фізика</span><span class="class-label">9 клас</span><span class="room">каб. 405</span></div>
+                        </div>
+                        <div class="day-column card">
+                            <h3 class="day-name">Четвер</h3>
+                            <div class="lesson-item"><span class="time">08:30 - 09:15</span><span class="subject">Математика</span><span class="class-label">11 клас</span><span class="room">каб. 301</span></div>
+                            <div class="lesson-item"><span class="time">10:20 - 11:05</span><span class="subject">Українська мова</span><span class="class-label">10 клас</span><span class="room">каб. 210</span></div>
+                            <div class="lesson-item"><span class="time">12:10 - 12:55</span><span class="subject">Біологія</span><span class="class-label">9 клас</span><span class="room">каб. 308</span></div>
+                        </div>
+                        <div class="day-column card">
+                            <h3 class="day-name">П'ятниця</h3>
+                            <div class="lesson-item"><span class="time">09:25 - 10:10</span><span class="subject">Англійська мова</span><span class="class-label">9 клас</span><span class="room">каб. 102</span></div>
+                            <div class="lesson-item"><span class="time">10:20 - 11:05</span><span class="subject">Історія</span><span class="class-label">11 клас</span><span class="room">каб. 205</span></div>
+                            <div class="lesson-item"><span class="time">11:15 - 12:00</span><span class="subject">Інформатика</span><span class="class-label">10 клас</span><span class="room">каб. 204</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ВКЛАДКА: АНАЛІТИКА -->
+                <div id="analytics" class="tab-content">
+                    <h2 class="section-title">📈 Аналітика успішності</h2>
+                    <div class="analytics-overview">
+                        <div class="stat-card primary-accent"><span class="stat-value">10.2</span><span class="stat-label">Середній бал по класах</span></div>
+                        <div class="stat-card secondary-accent"><span class="stat-value">94%</span><span class="stat-label">Рівень відвідуваності</span></div>
+                        <div class="stat-card danger-accent"><span class="stat-value">3</span><span class="stat-label">Учні в зоні ризику</span></div>
+                    </div>
+                    <div class="analytics-grid">
+                        <div class="card chart-placeholder">
+                            <h3 class="card-subtitle">Рейтинг класів (Середній бал)</h3>
+                            <div class="bar-chart">
+                                <div class="bar-item"><span class="label">9 клас</span><div class="bar-container"><div class="bar" style="width: 85%; background: var(--secondary-color);">8.5</div></div></div>
+                                <div class="bar-item"><span class="label">10 клас</span><div class="bar-container"><div class="bar" style="width: 92%; background: var(--primary-color);">9.2</div></div></div>
+                                <div class="bar-item"><span class="label">11 клас</span><div class="bar-container"><div class="bar" style="width: 100%; background: #4caf50;">11.2</div></div></div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <h3 class="card-subtitle">Успішність за предметами</h3>
+                            <ul class="subject-stats">
+                                <li><span>Інформатика</span> <strong>11.5</strong></li>
+                                <li><span>Математика</span> <strong>9.8</strong></li>
+                                <li><span>Фізика</span> <strong>8.4</strong></li>
+                                <li><span>Англійська мова</span> <strong>10.1</strong></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </section>
+</div>
+
+<script src="scripts.js"></script>
+</body>
+</html>

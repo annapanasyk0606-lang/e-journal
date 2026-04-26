@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="uk" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Е-Журнал | Кабінет Учня</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div id="app">
+    <section id="student-dashboard">
+
+        <!-- ВЕРХНЯ ПАНЕЛЬ -->
+        <header class="navbar">
+            <div class="logo">E-Журнал (Учень)</div>
+
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" data-tab="my-grades">📚 Мої Оцінки</a>
+                <a href="#" class="nav-item" data-tab="my-schedule">🗓️ Мій Розклад</a>
+                <a href="#" class="nav-item" data-tab="my-homework">📝 Домашні Завдання</a>
+                <a href="#" class="nav-item" data-tab="analytics">📈 Статистика</a>
+            </nav>
+
+            <div class="user-controls">
+                <span id="student-info">🧑‍🎓 Анна Панасюк (Учень)</span>
+                <button id="theme-toggle-navbar" class="theme-toggle-btn">🌙</button>
+                <button class="action-btn logout-btn" onclick="goToLogin()">Вийти</button>
+            </div>
+        </header>
+
+        <!-- ОСНОВНИЙ КОНТЕНТ -->
+        <main class="main-content">
+            <div class="container">
+
+                <h1 class="page-title" id="student-class-title">9-А Клас</h1>
+
+                <!-- ВКЛАДКА: МОЇ ОЦІНКИ -->
+                <div id="my-grades" class="tab-content active">
+                    <h2 class="section-title">📚 Мої Оцінки</h2>
+
+                    <div class="grades-header card">
+                        <div class="subject-info">
+                            <label>Предмет:
+                                <select id="student-subject-select" class="subject-select">
+                                    <option value="Інформатика">Інформатика</option>
+                                    <option value="Математика">Математика</option>
+                                    <option value="Фізика">Фізика</option>
+                                    <option value="Українська мова">Українська мова</option>
+                                    <option value="Англійська мова">Англійська мова</option>
+                                    <option value="Історія">Історія</option>
+                                    <option value="Біологія">Біологія</option>
+                                </select>
+                            </label>
+                        </div>
+                        <div class="avg-card">
+                            <span class="avg-label">Середній бал</span>
+                            <strong id="student-avg-grade" class="avg-value">Н/Д</strong>
+                        </div>
+                    </div>
+
+                    <div class="journal-table-section card">
+                        <div style="overflow-x: auto;">
+                            <table class="journal-table student-view horizontal-grade-table" id="student-grades-table">
+                                <thead><tr id="grades-header-row"></tr></thead>
+                                <tbody><tr id="grades-body-row"></tr></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ВКЛАДКА: МІЙ РОЗКЛАД -->
+                <div id="my-schedule" class="tab-content">
+                    <h2 class="section-title">🗓️ Мій Розклад</h2>
+                    <div class="schedule-container compact">
+                        <div class="day-column card">
+                            <div class="day-name">Понеділок</div>
+                            <div class="lesson-cards">
+                                <div class="lesson-box"><span class="num">1</span><div class="info"><p class="subj">Алгебра</p><p class="time-room">08:30 • каб. 32</p></div></div>
+                                <div class="lesson-box"><span class="num">2</span><div class="info"><p class="subj">Геометрія</p><p class="time-room">09:25 • каб. 32</p></div></div>
+                                <div class="lesson-box"><span class="num">3</span><div class="info"><p class="subj">Історія України</p><p class="time-room">10:30 • каб. 21</p></div></div>
+                                <div class="lesson-box"><span class="num">4</span><div class="info"><p class="subj">Українська мова</p><p class="time-room">11:25 • каб. 15</p></div></div>
+                                <div class="lesson-box"><span class="num">5</span><div class="info"><p class="subj">Біологія</p><p class="time-room">12:20 • каб. 10</p></div></div>
+                            </div>
+                        </div>
+                        <div class="day-column card">
+                            <div class="day-name">Вівторок</div>
+                            <div class="lesson-cards">
+                                <div class="lesson-box"><span class="num">1</span><div class="info"><p class="subj">Фізика</p><p class="time-room">08:30 • каб. 41</p></div></div>
+                                <div class="lesson-box"><span class="num">2</span><div class="info"><p class="subj">Хімія</p><p class="time-room">09:25 • каб. 45</p></div></div>
+                                <div class="lesson-box"><span class="num">3</span><div class="info"><p class="subj">Англійська мова</p><p class="time-room">10:30 • каб. 24</p></div></div>
+                                <div class="lesson-box"><span class="num">4</span><div class="info"><p class="subj">Географія</p><p class="time-room">11:25 • каб. 18</p></div></div>
+                                <div class="lesson-box"><span class="num">5</span><div class="info"><p class="subj">Фізкультура</p><p class="time-room">12:20 • Спортзал</p></div></div>
+                            </div>
+                        </div>
+                        <div class="day-column card">
+                            <div class="day-name">Середа</div>
+                            <div class="lesson-cards">
+                                <div class="lesson-box"><span class="num">1</span><div class="info"><p class="subj">Українська літ.</p><p class="time-room">08:30 • каб. 15</p></div></div>
+                                <div class="lesson-box"><span class="num">2</span><div class="info"><p class="subj">Алгебра</p><p class="time-room">09:25 • каб. 32</p></div></div>
+                                <div class="lesson-box"><span class="num">3</span><div class="info"><p class="subj">Інформатика</p><p class="time-room">10:30 • каб. 102</p></div></div>
+                                <div class="lesson-box"><span class="num">4</span><div class="info"><p class="subj">Всесвітня історія</p><p class="time-room">11:25 • каб. 21</p></div></div>
+                                <div class="lesson-box"><span class="num">5</span><div class="info"><p class="subj">Зарубіжна літ.</p><p class="time-room">12:20 • каб. 22</p></div></div>
+                            </div>
+                        </div>
+                        <div class="day-column card">
+                            <div class="day-name">Четвер</div>
+                            <div class="lesson-cards">
+                                <div class="lesson-box"><span class="num">1</span><div class="info"><p class="subj">Англійська мова</p><p class="time-room">08:30 • каб. 24</p></div></div>
+                                <div class="lesson-box"><span class="num">2</span><div class="info"><p class="subj">Правознавство</p><p class="time-room">09:25 • каб. 30</p></div></div>
+                                <div class="lesson-box"><span class="num">3</span><div class="info"><p class="subj">Мистецтво</p><p class="time-room">10:30 • каб. 12</p></div></div>
+                                <div class="lesson-box"><span class="num">4</span><div class="info"><p class="subj">Геометрія</p><p class="time-room">11:25 • каб. 32</p></div></div>
+                                <div class="lesson-box"><span class="num">5</span><div class="info"><p class="subj">Трудове навч.</p><p class="time-room">12:20 • Мастерня</p></div></div>
+                            </div>
+                        </div>
+                        <div class="day-column card">
+                            <div class="day-name">П'ятниця</div>
+                            <div class="lesson-cards">
+                                <div class="lesson-box"><span class="num">1</span><div class="info"><p class="subj">Фізика</p><p class="time-room">08:30 • каб. 41</p></div></div>
+                                <div class="lesson-box"><span class="num">2</span><div class="info"><p class="subj">Українська мова</p><p class="time-room">09:25 • каб. 15</p></div></div>
+                                <div class="lesson-box"><span class="num">3</span><div class="info"><p class="subj">Основи здоров'я</p><p class="time-room">10:30 • каб. 10</p></div></div>
+                                <div class="lesson-box"><span class="num">4</span><div class="info"><p class="subj">Фізкультура</p><p class="time-room">11:25 • Спортзал</p></div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ВКЛАДКА: ДОМАШНІ ЗАВДАННЯ -->
+                <div id="my-homework" class="tab-content">
+                    <h2 class="section-title">📝 Домашні завдання</h2>
+                    <div class="hw-controls">
+                        <select id="hw-subject-filter" class="hw-filter">
+                            <option value="all">Всі предмети</option>
+                            <option value="Інформатика">Інформатика</option>
+                            <option value="Математика">Математика</option>
+                            <option value="Фізика">Фізика</option>
+                            <option value="Українська мова">Українська мова</option>
+                            <option value="Англійська мова">Англійська мова</option>
+                            <option value="Історія">Історія</option>
+                            <option value="Біологія">Біологія</option>
+                        </select>
+                        <button id="mark-all-done" class="action-btn small-btn primary-alt">Позначити всі як виконані</button>
+                    </div>
+                    <div id="homework-list" class="homework-list"></div>
+                </div>
+
+                <!-- ВКЛАДКА: СТАТИСТИКА -->
+                <div id="analytics" class="tab-content">
+                    <h2 class="section-title">📈 Статистика успішності</h2>
+                    <div class="analytics-overview">
+                        <div class="stat-card primary-accent"><span class="stat-value" id="overall-avg">9.4</span><span class="stat-label">Загальний середній бал</span></div>
+                        <div class="stat-card secondary-accent"><span class="stat-value" id="attendance-rate">96%</span><span class="stat-label">Відвідуваність</span></div>
+                        <div class="stat-card"><span class="stat-value" id="total-grades">28</span><span class="stat-label">Всього оцінок</span></div>
+                    </div>
+                    <div class="analytics-grid">
+                        <div class="card">
+                            <h3 class="card-subtitle">Розподіл оцінок</h3>
+                            <div class="pie-chart-container"><canvas id="gradePieChart" width="280" height="280"></canvas></div>
+                            <div class="legend">
+                                <div class="legend-item"><span class="legend-color high"></span> Високі (10–12)</div>
+                                <div class="legend-item"><span class="legend-color medium"></span> Середні (7–9)</div>
+                                <div class="legend-item"><span class="legend-color low"></span> Низькі (1–6)</div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <h3 class="card-subtitle">Середній бал по предметах</h3>
+                            <div id="subject-stats-list" class="subject-stats"></div>
+                        </div>
+                    </div>
+                    <div class="card" style="margin-top: 25px;">
+                        <h3 class="card-subtitle">Рекомендації</h3>
+                        <div id="recommendations" class="recommendations"></div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </section>
+</div>
+
+<script src="scripts.js"></script>
+</body>
+</html>

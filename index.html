@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="uk" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Е-Журнал | Вхід</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <section id="login-page" class="page active">
+            <div class="login-container">
+                <div class="header-logo">
+                    <h2>Вхід до Електронного Журналу</h2>
+                    <p>Оберіть свою роль для доступу до системи</p>
+                </div>
+
+                <div class="role-selector">
+                    <button class="role-btn active" data-role="teacher">👩‍🏫 Вчитель</button>
+                    <button class="role-btn" data-role="student">🧑‍🎓 Учень</button>
+                </div>
+
+                <form id="login-form">
+                    <input type="text" id="username" placeholder="Логін" required>
+                    <input type="password" id="password" placeholder="Пароль" required>
+                    <button type="submit" id="login-btn">Увійти</button>
+                    <p class="role-hint" id="current-role-hint">Ви входите як Вчитель</p>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <button id="theme-toggle-side" class="theme-toggle-btn fixed-top-right">🌙</button>
+
+    <script src="scripts.js"></script>
+</body>
+</html>
